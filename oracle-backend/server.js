@@ -20,6 +20,7 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 const port = process.env.PORT || 3000;
+const openaiModel = process.env.OPENAI_MODEL || 'gpt-6-luna';
 
 app.use(cors());
 app.use(bodyParser.json());
@@ -126,7 +127,8 @@ Return valid JSON in this format:
 Only return JSON. If unsure, use null for values.`;
 
   const completion = await openai.chat.completions.create({
-    model: 'gpt-4',
+    model: openaiModel,
+    reasoning_effort: 'none',
     temperature: 0,
     messages: [
       { role: 'system', content: systemPrompt },
@@ -216,9 +218,10 @@ If no astrological information is known, you should gently ask the seeker when t
     ];
 
     const chat = await openai.chat.completions.create({
-      model: process.env.OPENAI_MODEL || 'gpt-4',
+      model: openaiModel,
+      reasoning_effort: 'none',
       temperature: 0.7,
-      max_tokens: 2000,
+      max_completion_tokens: 2000,
       messages
     });
 

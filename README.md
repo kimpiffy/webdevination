@@ -885,6 +885,7 @@ After waking, the site runs normally.
 ### Setting Environment Variables: 
 * Sensitive keys and API URLs (such as OpenAI API keys and astrology API endpoints) are added securely in the Environment tab of the service.
 * These are not pushed to GitHub but injected at runtime using process.env.
+* Set `OPENAI_MODEL` to `gpt-6-luna` (or remove an outdated value to use that default). Both Oracle requests use this model. Other models must support Chat Completions, `reasoning_effort: "none"`, and the configured temperature settings.
 
 ### Deployment: 
 * Once configured, Render automatically builds and deploys the project.
